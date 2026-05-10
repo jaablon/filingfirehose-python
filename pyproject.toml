@@ -1,0 +1,44 @@
+[project]
+name = "filing-firehose"
+version = "0.1.0"
+description = "Python client for the FilingFirehose SEC EDGAR API — body-text-parsed 8-Ks, activist 13Ds, ATM offerings."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jared Ablon", email = "info@filingfirehose.com" }]
+keywords = ["sec", "edgar", "filings", "8-k", "13d", "s-3", "424b5", "finance", "compliance", "fintech"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.25",
+]
+
+[project.urls]
+Homepage = "https://filingfirehose.com"
+Documentation = "https://filingfirehose.com/docs"
+Source = "https://github.com/jaablon/filingfirehose-python"
+Issues = "https://github.com/jaablon/filingfirehose-python/issues"
+Research = "https://filingfirehose.com/research/buried-events"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["filing_firehose"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
